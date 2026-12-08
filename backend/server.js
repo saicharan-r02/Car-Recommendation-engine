@@ -2,6 +2,7 @@ const express = require('express');
 const { spawn } = require('child_process');
 const cors = require('cors');
 const path = require('path');
+const PYTHON = process.env.PYTHON || 'python3';
 
 const app = express();
 
