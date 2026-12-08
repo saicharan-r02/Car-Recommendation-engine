@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import axios from 'axios';
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 import './App.css';
 
 function App() {
@@ -21,7 +23,7 @@ function App() {
     }
 
     try {
-      const res = await axios.post('http://localhost:5001/api/recommend', prefs);
+      const res = await axios.post(`${API_BASE_URL}/api/recommend`, prefs);
       if (res.data && res.data.length > 0) {
         setCars(res.data);
       } else {
@@ -38,7 +40,7 @@ function App() {
 
  return (
     <div className="main-container">
-      <h1>🏎️ Sport Car Recommender</h1>
+      <h1>ðŸŽï¸ Sport Car Recommender</h1>
       
       <div className="form-box">
         <div className="form-group">
@@ -73,7 +75,7 @@ function App() {
       <div className="car-grid">
         {cars.map((car, i) => (
           <div key={i} className="car-card">
-            <span className="time-tag">⏱️ {car.Time}s</span>
+            <span className="time-tag">â±ï¸ {car.Time}s</span>
             <h3>{car.Car_Name}</h3>
             <p>Model: {car.Car_Model}</p>
             <p className="price-tag">${car.Price.toLocaleString()}</p>
